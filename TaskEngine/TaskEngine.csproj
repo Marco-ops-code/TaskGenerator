@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+    <PropertyGroup>
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+        <ProjectGuid>{38A25EC2-4808-4780-BA1A-10282F9FF230}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <AppDesignerFolder>Properties</AppDesignerFolder>
+        <RootNamespace>TaskEngine</RootNamespace>
+        <AssemblyName>TaskEngine</AssemblyName>
+        <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+        <FileAlignment>512</FileAlignment>
+        <LangVersion>8</LangVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+        <Optimize>false</Optimize>
+        <OutputPath>bin\Debug\</OutputPath>
+        <DefineConstants>DEBUG;TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugType>pdbonly</DebugType>
+        <Optimize>true</Optimize>
+        <OutputPath>bin\Release\</OutputPath>
+        <DefineConstants>TRACE</DefineConstants>
+        <ErrorReport>prompt</ErrorReport>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+    <ItemGroup>
+        <Reference Include="System" />
+        <Reference Include="System.Core" />
+        <Reference Include="System.Data" />
+        <Reference Include="System.Xml" />
+        <Reference Include="Xceed.Document.NET, Version=1.7.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4">
+          <HintPath>..\packages\DocX.1.7.1\lib\net40\Xceed.Document.NET.dll</HintPath>
+          <Private>True</Private>
+        </Reference>
+        <Reference Include="Xceed.Words.NET, Version=1.7.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4">
+          <HintPath>..\packages\DocX.1.7.1\lib\net40\Xceed.Words.NET.dll</HintPath>
+          <Private>True</Private>
+        </Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Include="Comparers\BorderedSetComparer.cs" />
+        <Compile Include="Comparers\MathSetComparer.cs" />
+        <Compile Include="Comparers\ISetComparer.cs" />
+        <Compile Include="Contexts\IViewContext.cs" />
+        <Compile Include="Contexts\TaskGeneratorContext.cs" />
+        <Compile Include="Extensions\EnumerableExtensions.cs" />
+        <Compile Include="Generators\Accordances\AccordanceGenerator.cs" />
+        <Compile Include="Generators\Accordances\BijectiveGenerator.cs" />
+        <Compile Include="Generators\Accordances\IAccordanceGenerator.cs" />
+        <Compile Include="Generators\Accordances\InjectiveGenerator.cs" />
+        <Compile Include="Generators\Accordances\SurjectiveGenerator.cs" />
+        <Compile Include="Generators\ReflectionGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\ISetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\ExceptSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\IntersectSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\Ints\ExceptIntSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\Ints\IntersectIntSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\ISetVariantGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\SetVariantGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\OperationSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\Symbols\ExceptSymbolSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\Symbols\IntersectSymbolSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\UnionSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SymbolMathSetGenerator.cs" />
+        <Compile Include="Generators\Tasks\CartesianProducts\CartesianProductElementsTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\CharacteristicProperty\CharacteristicPropertyElementsTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\CharacteristicProperty\CharacteristicPropertyTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\CharacteristicProperty\VariantsCharacteristicPropertyElementsTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\CharacteristicProperty\VariantsCharacteristicPropertyTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Elements\ElementBelongSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Elements\NumbersBelongSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Elements\NumbersBelongBorderedSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Elements\SetContainElementTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Elements\SymbolsBelongSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\ReflectionFormTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\ReflectionTypes\VariantBijectiveTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\ReflectionTypes\VariantsSelectInjectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\ReflectionTypes\VariantsSelectSurjectiveTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\PrototypeByReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\SelectReflectionCompositionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\SelectReflectionFormTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\SelectPrototypeByReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\SelectReflectionTypeTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\VariantsSelectFuncReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\VariantsSelectReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\WriteFuncReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\WriteReflectionCompositionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\WriteReflectionFormTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Reflections\WritePrototypeByReflectionTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SetOperations\SetOperationTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SetOperations\VariantsSetOperationTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SetOperations\SetEqualsTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\DifficultyHelper.cs" />
+        <Compile Include="Generators\Tasks\Matrix\ExerciseCountHelper.cs" />
+        <Compile Include="Generators\Tasks\Matrix\SystemSizeHelper.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixDeterminantTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixRankTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\LinearSystemSolveTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\LinearSystemGaussTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\LinearSystemCramerTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixEquationAXBTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixEquationXABTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixMultiplicationTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\MatrixInverseTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\Matrix\ParameterDeterminantTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\SelectElementsSubsetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\SelectNumbersSubSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\SelectSetBySubsetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\SelectSymbolsSubsetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\SubSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\SubSets\VariantsSubSetTaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\TaskGenerator.cs" />
+        <Compile Include="Generators\Tasks\VariantsGenerator.cs" />
+        <Compile Include="Models\Accordance.cs" />
+        <Compile Include="Models\ExamplesModel.cs" />
+        <Compile Include="Models\Matrix.cs" />
+        <Compile Include="Models\ReflectionType.cs" />
+        <Compile Include="Models\CartesianProduct.cs" />
+        <Compile Include="Models\Reflection.cs" />
+        <Compile Include="Models\Sets\BorderedSet.cs" />
+        <Compile Include="Models\Sets\BorderType.cs" />
+        <Compile Include="Models\Sets\ExpressionSet.cs" />
+        <Compile Include="Models\Sets\IBorderedSet.cs" />
+        <Compile Include="Models\Sets\IExpressionSet.cs" />
+        <Compile Include="Models\Sets\IMathSet.cs" />
+        <Compile Include="Models\Sets\IntBorderedSet.cs" />
+        <Compile Include="Models\Sets\ISetBorder.cs" />
+        <Compile Include="Models\Sets\MathSet.cs" />
+        <Compile Include="Models\Sets\SetBorder.cs" />
+        <Compile Include="Models\Sets\SubSetType.cs" />
+        <Compile Include="Models\TasksModel.cs" />
+        <Compile Include="Models\Tasks\AnswerTask.cs" />
+        <Compile Include="Models\Tasks\ITask.cs" />
+        <Compile Include="Models\Tasks\Texts\ITextTask.cs" />
+        <Compile Include="Models\Tasks\Texts\IVariantsTextTask.cs" />
+        <Compile Include="Models\Tasks\Texts\TextTask.cs" />
+        <Compile Include="Models\Tasks\Texts\VariantsTextTask.cs" />
+        <Compile Include="Models\Tasks\VariantsTask.cs" />
+        <Compile Include="Models\UserModel.cs" />
+        <Compile Include="Models\Values\BoolValue.cs" />
+        <Compile Include="Models\Values\ChoiceValue.cs" />
+        <Compile Include="Models\Values\DefaultValue.cs" />
+        <Compile Include="Models\Values\IIdentified.cs" />
+        <Compile Include="Models\Values\ImmutableIntValue.cs" />
+        <Compile Include="Models\Values\IntValue.cs" />
+        <Compile Include="Models\Values\IUnseenValue.cs" />
+        <Compile Include="Models\Values\IValue.cs" />
+        <Compile Include="Models\Values\IValued.cs" />
+        <Compile Include="Models\Values\Valued.cs" />
+        <Compile Include="Presenters\CreateDocumentPresenter.cs" />
+        <Compile Include="Presenters\HomePagePresenter.cs" />
+        <Compile Include="Presenters\IPresenter.cs" />
+        <Compile Include="Presenters\MainPresenter.cs" />
+        <Compile Include="Presenters\TaskChoosePresenter.cs" />
+        <Compile Include="Extensions\ExpressionExtensions.cs" />
+        <Compile Include="Extensions\ListExtensionts.cs" />
+        <Compile Include="Extensions\RandomExtensions.cs" />
+        <Compile Include="Generators\SetGenerators\IntBorderSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\ExpressionSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\IntMathSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\ExceptBorderedSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\IntersectBorderedSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\IOperationSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\UnionBorderedSetGenerator.cs" />
+        <Compile Include="Generators\SetGenerators\SetOperations\BorderedSetVariantsGenerator.cs" />
+        <Compile Include="Generators\Tasks\ITaskGenerator.cs" />
+        <Compile Include="Helpers\BorderHelper.cs" />
+        <Compile Include="Helpers\SetOperationHelper.cs" />
+        <Compile Include="Helpers\SubSetTypeHelper.cs" />
+        <Compile Include="Properties\AssemblyInfo.cs" />
+        <Compile Include="SetOperation.cs" />
+        <Compile Include="Symbols.cs" />
+        <Compile Include="TaskIds.cs" />
+        <Compile Include="SetTheoryTaskIds.cs" />
+        <Compile Include="ValuesIds.cs" />
+        <Compile Include="Views\ICreateDocumentView.cs" />
+        <Compile Include="Views\IHomePageView.cs" />
+        <Compile Include="Views\IMainView.cs" />
+        <Compile Include="Views\ITaskChooseView.cs" />
+        <Compile Include="Views\TaskInlineRowModel.cs" />
+        <Compile Include="Views\IThemesController.cs" />
+        <Compile Include="Views\IView.cs" />
+        <Compile Include="Writers\BorderSetWriter.cs" />
+        <Compile Include="Writers\DocWriters\Document.cs" />
+        <Compile Include="Writers\DocWriters\DocumentFactory.cs" />
+        <Compile Include="Writers\DocWriters\DocWriter.cs" />
+        <Compile Include="Writers\DocWriters\FontSettings.cs" />
+        <Compile Include="Writers\DocWriters\Fonts.cs" />
+        <Compile Include="Writers\DocWriters\IDocWriter.cs" />
+        <Compile Include="Writers\ExpressionWriter.cs" />
+        <Compile Include="Writers\IExpressionWriter.cs" />
+        <Compile Include="Writers\ISetWriter.cs" />
+        <Compile Include="Writers\ReflectionWriter.cs" />
+        <Compile Include="Writers\SetWriter.cs" />
+        <Compile Include="Writers\TaskWriters\AccordanceTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\BaseTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\CartesianProductTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\DoubleTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\ExpressionSetTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\IntTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\ITaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\ListTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\MathSetTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\ReflectionTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\StringTaskWriter.cs" />
+        <Compile Include="Writers\TaskWriters\TaskWriter.cs" />
+        <Compile Include="Writers\VariantTaskWriter.cs" />
+    </ItemGroup>
+    <ItemGroup>
+      <None Include="packages.config" />
+    </ItemGroup>
+    <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+    <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+         Other similar extension points exist, see Microsoft.Common.targets.
+    <Target Name="BeforeBuild">
+    </Target>
+    <Target Name="AfterBuild">
+    </Target>
+    -->
+
+</Project>
